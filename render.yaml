@@ -1,0 +1,74 @@
+# Render deployment blueprint
+# When you connect this GitHub repo to Render, this file tells Render
+# exactly how to set up your services.
+#
+# Docs: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: laraib-db
+    databaseName: laraib
+    user: laraib
+    plan: basic-256mb # $7/mo. The lowest paid Postgres tier.
+    # If you want zero cost while testing, comment this out and use a free
+    # external Postgres like Neon (https://neon.tech) instead — point
+    # DATABASE_URL at the Neon connection string in the env vars below.
+
+services:
+  - type: web
+    name: laraib
+    runtime: node
+    plan: free # Free tier: spins down after 15 min idle, ~30s cold start.
+              # Upgrade to "starter" ($7/mo) for always-on.
+    buildCommand: npm install && npm run build && npm run db:migrate
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+
+      # Database — auto-wired from the laraib-db database above.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: laraib-db
+          property: connectionString
+
+      # Session secret — Render generates a random value automatically.
+      - key: SESSION_SECRET
+        generateValue: true
+
+      # App URL — Render fills in your service's external URL automatically.
+      - key: APP_URL
+        fromService:
+          type: web
+          name: laraib
+          property: host
+
+      # ─────────────────────────────────────────────────────────────
+      # Object storage (Cloudflare R2 or AWS S3).
+      # You'll set these manually in the Render dashboard after the
+      # first deploy. Without them, file uploads will fail.
+      # ─────────────────────────────────────────────────────────────
+      - key: S3_ENDPOINT
+        sync: false   # "sync: false" = "I'll set this in the dashboard"
+      - key: S3_REGION
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+
+      # ─────────────────────────────────────────────────────────────
+      # Optional: Email & AI. App runs without these but features
+      # that depend on them will be disabled / log to stdout.
+      # ─────────────────────────────────────────────────────────────
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

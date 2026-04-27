@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+
+# Preview-mode local data (PGlite database + uploaded files)
+.preview-data
+
+# Local environment overrides
+.env
+.env.local

@@ -1,0 +1,94 @@
+Build a full-stack professional portfolio platform called "LaRaib" (laraibah.com). This is a SaaS portfolio builder that competes with and outperforms Canva, Behance, and Adobe Portfolio. Use React (Vite) for frontend, Node.js + Express for backend, MongoDB for database, and Tailwind CSS for styling.
+
+=== CORE PLATFORM FEATURES TO BUILD ===
+
+--- 1. VISUAL EXPERIENCE ---
+
+- Animated Portfolio Themes: Build 6 portfolio themes with CSS animations — particle backgrounds, morphing gradient backgrounds, scroll-triggered reveal animations (Intersection Observer API), and hover parallax tilt effects on project cards. Use Framer Motion for animations.
+
+- 3D Project Showcases: Project cards with CSS perspective + rotateX/rotateY on mouse move (VanillaTilt.js or custom JS). Cards should have depth shadow and smooth spring physics on hover.
+
+- Custom Cursor System: Per-section cursor customization — spotlight cursor (glowing circle following mouse), magnetic snap to buttons, trail effect. Implemented in pure CSS + JS, toggled in portfolio settings.
+
+- Video Hero Backgrounds: Portfolio header supports looping MP4 video upload with text overlay, blur-on-scroll effect, and autoplay muted. Fallback to image if no video.
+
+- Color Palette DNA: On project image upload, use ColorThief.js to extract dominant colors and auto-apply them as the portfolio's accent color scheme. Show a palette preview before applying.
+
+--- 2. AI-POWERED TOOLS ---
+
+- AI Portfolio Builder: A 3-step onboarding wizard. Step 1: upload 3-6 work samples. Step 2: fill a 5-field form (name, role, skills, bio in 2 sentences, tone: formal/creative/bold). Step 3: AI calls OpenAI GPT-4o API to generate full portfolio structure — sections, project descriptions, bio copy, and suggested layout. Display result instantly.
+
+- AI Case Study Generator: In the project editor, add a button "Generate Case Study". User uploads before/after screenshots and writes a 1-line brief. GPT-4o generates a structured case study with: Problem, Approach, Solution, Outcome sections. Editable after generation.
+
+- Smart Layout Suggestions: After user adds 3+ projects, analyze project types (design/dev/photo etc) and suggest the best layout variant via a side panel tip. Rule-based logic is fine (no AI needed here).
+
+- AI Bio Writer: A modal with 3 inputs: current role, top 3 skills, tone selector. Calls GPT-4o to generate 3 bio variants (short/medium/long). One-click copy to portfolio.
+
+- SEO Score Panel: Real-time SEO score (0-100) in the editor sidebar. Check: portfolio title length, meta description presence, alt text on images, custom domain, keyword density in bio. Show actionable checklist.
+
+--- 3. ENGAGEMENT & GROWTH ---
+
+- Portfolio Analytics Dashboard: Track page views, unique visitors, per-project view time (JS timer on scroll into view), and referral source (document.referrer). Store in MongoDB. Display as line charts using Recharts. Date range filter (7d / 30d / all time).
+
+- Hire Me / Book a Call CTA: Drag-and-drop CTA block in portfolio editor. Options: contact form (name, email, project brief), WhatsApp link button, Calendly embed URL input, custom button. Email notifications via Nodemailer on form submit.
+
+- Social Proof Wall: A "Testimonials" section block. User can manually add testimonials with name, platform (LinkedIn/Fiverr/Twitter), photo, rating stars, and quote. Displayed as animated scrolling card strip or grid. 
+
+- Password-Protected Projects: Per-project toggle to make it private with a 4-digit PIN. Viewer must enter PIN to see the project. PIN stored hashed in DB.
+
+--- 4. MONETIZATION ---
+
+- Sell Services Directly: A "Services" section block with up to 4 packages (Basic/Standard/Premium). Each has: title, description, price, deliverables list, and "Order Now" button. Stripe Checkout integration — clicking Order Now redirects to Stripe payment link (user inputs their own Stripe payment link per package).
+
+- Digital Product Store: A "Store" section block. User can upload a digital file (PDF, ZIP, preset etc) with title, description, thumbnail, and price. Buyer pays via Stripe, gets download link via email (Nodemailer). Files stored in Cloudinary or local /uploads.
+
+- Referral System: Each user gets a unique referral code. Referral link tracked via query param on signup. Referred signups increment a counter on the referrer's dashboard. Show referral count + "Share your link" button with copy-to-clipboard.
+
+--- 5. COLLABORATION ---
+
+- Agency / Team Portfolios: A "Team" account type. Team admin creates a shared agency portfolio page. Each team member has their own sub-portfolio linked under the agency. Agency page shows team grid with links to individual portfolios.
+
+- Client Feedback Mode: A shareable review link (e.g. /review/[token]) for each portfolio. Reviewer can click anywhere on the page to drop a comment pin. Comments saved to DB with x/y position as percentage. Portfolio owner sees all pins in a "Feedback" tab in dashboard.
+
+- Collab Project Credits: In project editor, add co-creator field — input name + role + optional URL. Displayed as small avatar strip on the project card with tooltip on hover.
+
+=== PLATFORM STRUCTURE ===
+
+Pages to build:
+- / — Marketing landing page with hero, features section, pricing, CTA
+- /signup and /login — Auth pages (JWT + bcrypt)
+- /dashboard — User dashboard with: My Portfolios, Analytics, Store, Referrals tabs
+- /editor/[portfolioId] — The portfolio editor (drag-and-drop section builder)
+- /p/[username] — Public portfolio view page
+- /p/[username]/review/[token] — Client feedback view
+- /admin — Simple admin panel showing total users, portfolios created, signups per day
+
+=== EDITOR ARCHITECTURE ===
+The portfolio editor should be a left sidebar (section blocks to add) + center canvas (live preview) + right panel (selected block settings). Sections are stored as a JSON array in MongoDB:
+[{ type: "hero", props: {...} }, { type: "projects", props: {...} }, ...]
+Render them dynamically on the public page.
+
+Available section block types: Hero, About, Projects Grid, Services, Store, Testimonials, Contact/CTA, Custom Text, Video Embed, Skills Bar.
+
+=== TECH STACK ===
+- Frontend: React + Vite, Tailwind CSS, Framer Motion, Recharts, React DnD (drag and drop editor)
+- Backend: Node.js + Express, JWT auth, Mongoose + MongoDB Atlas
+- AI: OpenAI GPT-4o via API (use process.env.OPENAI_API_KEY)
+- Payments: Stripe Checkout (user provides their own Stripe links)
+- Email: Nodemailer with Gmail SMTP
+- File Storage: Multer for uploads, store locally in /uploads or Cloudinary
+- Color extraction: ColorThief.js
+- Animations: Framer Motion + custom CSS
+- Charts: Recharts
+
+=== DESIGN SYSTEM ===
+Dark theme by default. Background: #050508. Cards: #0c0c12. Borders: #1a1a24. 
+Primary accent: electric pink #FF4D6D. Secondary: purple #7C3AED.
+Font: Syne (headings) + Inter (body) from Google Fonts.
+Rounded corners (12-16px). Smooth transitions everywhere (0.2-0.3s ease).
+The UI should feel premium, modern, and significantly more visually exciting than Canva.
+
+=== ENV VARIABLES NEEDED ===
+MONGODB_URI, JWT_SECRET, OPENAI_API_KEY, NODEMAILER_EMAIL, NODEMAILER_PASS, CLOUDINARY_URL (optional)
+
+Start by scaffolding the full project structure, then build each feature module one by one. Make it fully functional and deployable.

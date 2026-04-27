@@ -1,0 +1,84 @@
+2026-02-08 14:18:55.87
+d6194c20
+System
+metasidecar: loaded enterprise status from environment is_enterprise=false
+2026-02-08 14:18:55.87
+d6194c20
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2026-02-08 14:18:56.87
+d6194c20
+User
+8:48:56 AM [express] serving on port 5000
+2026-02-08 14:43:07.77
+d6194c20
+System
+system: received signal terminated
+2026-02-08 14:43:07.78
+d6194c20
+System
+command finished with error [node ./dist/index.cjs]: signal: terminated
+2026-02-08 14:43:07.80
+d6194c20
+System
+main done, exiting
+2026-02-08 14:51:02.35
+d6194c20
+System
+starting up user application
+2026-02-08 14:51:02.35
+d6194c20
+System
+metasidecar: loaded enterprise status from environment is_enterprise=false
+2026-02-08 14:51:02.35
+d6194c20
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+2026-02-08 14:51:03.50
+d6194c20
+User
+9:21:03 AM [express] serving on port 5000
+2026-02-08 14:51:05.34
+d6194c20
+User
+9:21:05 AM [express] GET /api/auth/user 401 in 2ms :: {"message":"Unauthorized"}
+2026-02-08 14:51:34.40
+d6194c20
+User
+9:21:34 AM [express] GET /api/public/portfolios/ahmad-rashid-construction 404 in 281ms :: {"message":"Not found"}
+2026-02-08 14:51:42.30
+d6194c20
+User
+9:21:42 AM [express] GET /api/public/portfolios/ahmad-rashid-construction 404 in 30ms :: {"message":"Not found"}
+2026-02-08 15:25:55.92
+d6194c20
+User
+9:55:55 AM [express] GET /api/auth/user 401 in 1ms :: {"message":"Unauthorized"}
+2026-02-08 15:32:35.55
+d6194c20
+User
+10:02:35 AM [express] GET /api/auth/user 401 in 1ms :: {"message":"Unauthorized"}
+2026-02-08 15:32:43.70
+d6194c20
+User
+10:02:43 AM [express] GET /api/auth/user 401 in 1ms :: {"message":"Unauthorized"}
+2026-02-08 15:35:32.76
+d6194c20
+User
+10:05:32 AM [express] GET /api/auth/user 401 in 0ms :: {"message":"Unauthorized"}
+2026-02-08 15:35:40.90
+d6194c20
+User
+10:05:40 AM [express] GET /api/community/categories 200 in 243ms :: []
+2026-02-08 15:35:40.93
+d6194c20
+User
+10:05:40 AM [express] GET /api/community/posts 200 in 275ms :: []
+2026-02-08 15:36:24.26
+d6194c20
+User
+10:06:24 AM [express] GET /api/auth/user 401 in 1ms :: {"message":"Unauthorized"}
+2026-02-08 15:36:48.90
+d6194c20
+User
+10:06:48 AM [express] GET /api/auth/user 401 in 1ms :: {"message":"Unauthorized"}
